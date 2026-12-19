@@ -1,0 +1,21 @@
+name: SchemaGuard OpenAPI check
+description: Fail a workflow when the candidate OpenAPI specification breaks the baseline contract.
+inputs:
+  baseline:
+    description: Path to the baseline OpenAPI file
+    required: true
+  candidate:
+    description: Path to the candidate OpenAPI file
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '21'
+    - uses: gradle/actions/setup-gradle@v4
+    - shell: bash
+      run: gradle --no-daemon jar
+    - shell: bash
+      run: java -jar build/libs/schemaguard-0.1.0.jar "${{ inputs.baseline }}" "${{ inputs.candidate }}"

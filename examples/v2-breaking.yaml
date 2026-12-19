@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Parcel API
+  version: 2.0.0
+paths:
+  /parcels/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Parcel
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status, eta]
+                properties:
+                  id: { type: integer }
+                  status: { type: string }
